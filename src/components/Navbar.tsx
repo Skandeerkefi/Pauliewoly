@@ -20,7 +20,7 @@ export function Navbar() {
 	useEffect(() => {
 		const fetchLiveStatus = async () => {
 			try {
-				const res = await fetch("https://kick.com/api/v2/channels/MisterTee");
+				const res = await fetch("https://kick.com/api/v2/channels/Pauliewoly");
 				const data = await res.json();
 
 				if (data.livestream) {
@@ -42,35 +42,23 @@ export function Navbar() {
 
 	const menuItems = [
 		{ path: "/", name: "Home", icon: <Dices className='w-5 h-5' /> },
-		{
-			path: "/leaderboard",
-			name: "Leaderboard",
-			icon: <Crown className='w-5 h-5' />,
-		},
-		{
-			path: "/slot-calls",
-			name: "Slot Calls",
-			icon: <Users className='w-5 h-5' />,
-		},
-		{
-			path: "/giveaways",
-			name: "Giveaways",
-			icon: <Gift className='w-5 h-5' />,
-		},
+		{ path: "/leaderboard", name: "Leaderboard", icon: <Crown className='w-5 h-5' /> },
+		{ path: "/slot-calls", name: "Slot Calls", icon: <Users className='w-5 h-5' /> },
+		{ path: "/giveaways", name: "Giveaways", icon: <Gift className='w-5 h-5' /> },
 	];
 
 	return (
-		<nav className='sticky top-0 z-50 bg-black border-b border-gray-800 shadow-lg bg-opacity-90 backdrop-blur-md'>
+		<nav className='sticky top-0 z-50 bg-[#0b0c1c] border-b border-[#3b428a] shadow-lg bg-opacity-95 backdrop-blur'>
 			<div className='container flex items-center justify-between px-6 py-4 mx-auto'>
 				{/* Logo */}
 				<Link to='/' className='flex items-center space-x-3 select-none'>
 					<img
 						src='https://i.ibb.co/x8zPpn5p/Capture-d-cran-2025-08-08-180638.png'
-						alt='MisterTee Logo'
-						className='w-10 h-10 rounded-full border-2 border-[#E10600] shadow-sm object-cover'
+						alt='Pauliewoly Logo'
+						className='w-10 h-10 rounded-full border-2 border-[#7d9fb9] shadow-md object-cover'
 					/>
-					<span className='text-3xl font-extrabold italic tracking-wide text-[#E10600] [text-shadow:2px_2px_4px_black]'>
-						Mister<span className='text-white'>Tee</span>
+					<span className='text-3xl font-extrabold italic tracking-wide text-[#ffffff] [text-shadow:2px_2px_6px_#3b428a]'>
+						Paulie<span className='text-[#7d9fb9]'>woly</span>
 					</span>
 				</Link>
 
@@ -82,8 +70,8 @@ export function Navbar() {
 								<li key={item.path}>
 									<Link
 										to={item.path}
-										className={`flex items-center space-x-2 text-lg px-1 border-b-2 border-transparent transition-all duration-300 hover:border-[#E10600] ${
-											location.pathname === item.path ? "border-[#E10600]" : ""
+										className={`flex items-center space-x-2 text-lg px-1 border-b-2 border-transparent transition-all duration-300 hover:border-[#7d9fb9] ${
+											location.pathname === item.path ? "border-[#7d9fb9]" : ""
 										}`}
 									>
 										{item.icon}
@@ -99,14 +87,14 @@ export function Navbar() {
 								<>
 									<Link
 										to='/profile'
-										className='flex items-center space-x-2 text-white hover:text-[#E10600] font-semibold'
+										className='flex items-center space-x-2 text-white hover:text-[#7d9fb9] font-semibold'
 									>
 										<User className='w-5 h-5' />
 										<span>{user.username}</span>
 									</Link>
 									<button
 										onClick={logout}
-										className='flex items-center space-x-2 bg-[#E10600] hover:bg-[#b00500] text-white px-4 py-1.5 rounded-md font-semibold transition'
+										className='flex items-center space-x-2 bg-[#3b428a] hover:bg-[#2d326f] text-white px-4 py-1.5 rounded-md font-semibold transition'
 									>
 										<LogOut className='w-5 h-5' />
 										<span>Logout</span>
@@ -116,14 +104,14 @@ export function Navbar() {
 								<>
 									<Link
 										to='/login'
-										className='flex items-center space-x-2 border border-[#E10600] text-[#E10600] hover:bg-[#E10600] hover:text-white px-4 py-1.5 rounded-md font-semibold transition'
+										className='flex items-center space-x-2 border border-[#7d9fb9] text-[#7d9fb9] hover:bg-[#7d9fb9] hover:text-[#0b0c1c] px-4 py-1.5 rounded-md font-semibold transition'
 									>
 										<LogIn className='w-5 h-5' />
 										<span>Login</span>
 									</Link>
 									<Link
 										to='/signup'
-										className='text-white font-semibold hover:text-[#E10600] transition'
+										className='text-white font-semibold hover:text-[#7d9fb9] transition'
 									>
 										Sign Up
 									</Link>
@@ -137,15 +125,15 @@ export function Navbar() {
 				<div
 					className={`ml-6 px-4 py-1 rounded-full text-sm font-bold select-none ${
 						isLive
-							? "bg-red-600 text-white shadow-lg animate-pulse"
-							: "bg-gray-700 text-gray-300"
+							? "bg-[#3b428a] text-white shadow-md animate-pulse"
+							: "bg-[#1c1f35] text-gray-300"
 					}`}
 					title={isLive ? "Currently Live" : "Offline"}
 				>
 					{isLive ? (
 						<>
 							<span role='img' aria-label='Live'>
-								🔴
+								🔵
 							</span>{" "}
 							LIVE {viewerCount !== null ? `(${viewerCount})` : ""}
 						</>
@@ -184,7 +172,7 @@ export function Navbar() {
 			{/* Mobile Dropdown Menu */}
 			{isMobile && (
 				<div
-					className={`fixed inset-0 bg-black bg-opacity-70 backdrop-blur-sm z-40 transition-opacity duration-300 ${
+					className={`fixed inset-0 bg-[#0b0c1c]/90 backdrop-blur-sm z-40 transition-opacity duration-300 ${
 						isOpen
 							? "opacity-100 pointer-events-auto"
 							: "opacity-0 pointer-events-none"
@@ -192,7 +180,7 @@ export function Navbar() {
 					onClick={() => setIsOpen(false)}
 				>
 					<div
-						className={`absolute top-0 right-0 w-64 bg-[#111] h-full shadow-lg py-6 px-6 flex flex-col space-y-6 transform transition-transform duration-300 ${
+						className={`absolute top-0 right-0 w-64 bg-[#1a1d33] h-full shadow-lg py-6 px-6 flex flex-col space-y-6 transform transition-transform duration-300 ${
 							isOpen ? "translate-x-0" : "translate-x-full"
 						}`}
 						onClick={(e) => e.stopPropagation()}
@@ -203,8 +191,8 @@ export function Navbar() {
 									<Link
 										to={item.path}
 										onClick={() => setIsOpen(false)}
-										className={`flex items-center space-x-3 text-lg px-2 py-2 rounded-md hover:bg-[#E10600] hover:text-white transition-colors ${
-											location.pathname === item.path ? "bg-[#E10600]" : ""
+										className={`flex items-center space-x-3 text-lg px-2 py-2 rounded-md hover:bg-[#3b428a] hover:text-white transition-colors ${
+											location.pathname === item.path ? "bg-[#3b428a]" : ""
 										}`}
 									>
 										{item.icon}
@@ -220,7 +208,7 @@ export function Navbar() {
 									<Link
 										to='/profile'
 										onClick={() => setIsOpen(false)}
-										className='flex items-center space-x-3 text-white text-lg font-semibold hover:text-[#E10600] transition'
+										className='flex items-center space-x-3 text-white text-lg font-semibold hover:text-[#7d9fb9] transition'
 									>
 										<User className='w-6 h-6' />
 										<span>{user.username}</span>
@@ -230,7 +218,7 @@ export function Navbar() {
 											logout();
 											setIsOpen(false);
 										}}
-										className='w-full bg-[#E10600] hover:bg-[#b00500] text-white py-2 rounded-md font-semibold transition'
+										className='w-full bg-[#3b428a] hover:bg-[#2d326f] text-white py-2 rounded-md font-semibold transition'
 									>
 										<LogOut className='inline w-5 h-5 mr-2' />
 										Logout
@@ -241,7 +229,7 @@ export function Navbar() {
 									<Link
 										to='/login'
 										onClick={() => setIsOpen(false)}
-										className='flex items-center space-x-3 bg-[#E10600] hover:bg-[#b00500] text-white py-2 px-4 rounded-md font-semibold transition'
+										className='flex items-center space-x-3 bg-[#7d9fb9] hover:bg-[#6a8aa1] text-[#0b0c1c] py-2 px-4 rounded-md font-semibold transition'
 									>
 										<LogIn className='w-5 h-5' />
 										<span>Login</span>
@@ -249,7 +237,7 @@ export function Navbar() {
 									<Link
 										to='/signup'
 										onClick={() => setIsOpen(false)}
-										className='block text-center text-white font-semibold hover:text-[#E10600] transition'
+										className='block text-center text-white font-semibold hover:text-[#7d9fb9] transition'
 									>
 										Sign Up
 									</Link>

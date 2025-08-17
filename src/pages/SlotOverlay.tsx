@@ -3,20 +3,18 @@ import { useEffect, useState, useRef } from "react";
 export default function SlotOverlay() {
 	const [visibleCalls, setVisibleCalls] = useState<any[]>([]);
 	const scrollRef = useRef<HTMLDivElement>(null);
-	const scrollInterval = useRef<NodeJS.Timeout | null>(null);
+	const scrollAnimationRef = useRef<number | null>(null);
+	const scrollPos = useRef(0);
 
 	useEffect(() => {
 		const fetchOverlayCalls = async () => {
 			try {
-				const res = await fetch(
-					"https://misterteedata.onrender.com/api/slot-calls",
-					{
-						headers: {
-							Authorization:
-								"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4OGJkMTg2MjQyNGJjNjllZGJmZGM4YSIsInJvbGUiOiJhZG1pbiIsImtpY2tVc2VybmFtZSI6InNrYW5kZXIiLCJpYXQiOjE3NTQyMTk1MjcsImV4cCI6MTc1NDgyNDMyN30.Obp3v8gjiCKLWHuOhVX4ncEjga1fzj-67HIBhWDvt2k",
-						},
-					}
-				);
+				const res = await fetch("http://localhost:3000/api/slot-calls", {
+					headers: {
+						Authorization:
+							"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY4YTIwMGM3MmIzNTUwNmY5MGMzOTUyYiIsInJvbGUiOiJhZG1pbiIsImtpY2tVc2VybmFtZSI6InJvb3QiLCJpYXQiOjE3NTU0NDc1MzgsImV4cCI6MTc1NjA1MjMzOH0._zAOVrdvr9-ciS4pmnbRJ2xaQX2QhSiGnJ81wZe8-Kg",
+					},
+				});
 
 				if (!res.ok) throw new Error("Failed to fetch slot calls");
 
@@ -42,27 +40,27 @@ export default function SlotOverlay() {
 		return () => clearInterval(interval);
 	}, []);
 
+	// Smooth continuous scroll using requestAnimationFrame
 	useEffect(() => {
 		if (!scrollRef.current || visibleCalls.length <= 3) return;
-
 		const container = scrollRef.current;
-		let scrollPos = 0;
 		const itemHeight = container.firstElementChild?.clientHeight || 80;
 		const totalHeight = itemHeight * visibleCalls.length;
 
-		container.scrollTop = 0;
+		const step = () => {
+			scrollPos.current += 0.5; // smaller increment for smooth scroll
+			if (scrollPos.current >= totalHeight) scrollPos.current = 0;
+			container.scrollTop = scrollPos.current;
+			scrollAnimationRef.current = requestAnimationFrame(step);
+		};
 
-		scrollInterval.current && clearInterval(scrollInterval.current);
-
-		scrollInterval.current = setInterval(() => {
-			scrollPos += 1;
-			if (scrollPos >= totalHeight) scrollPos = 0;
-			container.scrollTop = scrollPos;
-		}, 20);
+		scrollAnimationRef.current = requestAnimationFrame(step);
 
 		return () => {
-			scrollInterval.current && clearInterval(scrollInterval.current);
-			if (container) container.scrollTop = 0;
+			if (scrollAnimationRef.current)
+				cancelAnimationFrame(scrollAnimationRef.current);
+			scrollPos.current = 0;
+			container.scrollTop = 0;
 		};
 	}, [visibleCalls]);
 
@@ -70,67 +68,69 @@ export default function SlotOverlay() {
 
 	return (
 		<div
-			className='fixed max-w-full -translate-x-1/2 bottom-10 left-1/2 w-[26rem] pointer-events-none select-none'
+			className='fixed -translate-x-1/2 bottom-8 left-1/2 w-[30rem] pointer-events-none select-none'
 			style={{ zIndex: 9999 }}
 		>
 			<div
-				className='overflow-hidden border shadow-2xl rounded-3xl'
+				className='overflow-hidden rounded-3xl'
 				style={{
-					backgroundColor: "#2C2F48",
-					borderColor: "#8F00FF",
-					backdropFilter: "blur(10px)",
+					backgroundColor: "rgba(11,12,28,0.4)", // semi-transparent OBS-friendly
+					border: "2px solid rgba(61,66,138,0.7)",
+					backdropFilter: "blur(6px)",
 				}}
 			>
 				{/* Header */}
 				<div
-					className='py-3 text-lg font-bold tracking-wide text-center text-white rounded-t-3xl'
+					className='py-3 text-lg font-extrabold text-center rounded-t-3xl'
 					style={{
-						background: "linear-gradient(90deg, #8F00FF, #00F0FF)",
-						color: "#fff",
-						textShadow: "0 0 10px rgba(0, 0, 0, 0.5)",
+						background: "linear-gradient(90deg, #3b428a, #7d9fb9)",
+						color: "#ffffff",
+						textShadow: "0 0 8px rgba(0,0,0,0.6)",
 					}}
 				>
-					🎰 LIVE SLOT CALLS
+					🎉 LIVE SLOT CALLS
 				</div>
 
 				{/* Scrolling Area */}
 				<div
 					ref={scrollRef}
 					className='overflow-hidden'
-					style={{ height: 240 }}
+					style={{ height: 260 }}
 				>
-					<div className='flex flex-col'>
+					<div className='flex flex-col gap-2 p-2'>
 						{doubledCalls.map((call, index) => (
 							<div
 								key={`${call.id}-${index}`}
-								className='flex flex-col justify-center px-5 py-4 border-b last:border-none'
+								className='flex flex-col justify-center px-5 py-3 rounded-2xl'
 								style={{
-									height: 80,
-									borderColor: "rgba(255, 255, 255, 0.1)",
+									backgroundColor: "rgba(59,66,138,0.3)", // semi-transparent card
+									border: "1px solid rgba(125,159,185,0.5)",
+									boxShadow: "0 0 10px rgba(125,159,185,0.5)",
+									backdropFilter: "blur(4px)",
+									transition: "transform 0.3s",
 								}}
 							>
-								<div className='text-white text-[1.1rem] font-semibold'>
-									🎰 <span style={{ color: "#00F0FF" }}>@{call.requester}</span>{" "}
+								<div className='text-white text-[1.1rem] font-bold'>
+									🎰 <span style={{ color: "#7d9fb9" }}>@{call.requester}</span>{" "}
 									called{" "}
-									<span style={{ color: "#8F00FF" }}>{call.slotName}</span>
+									<span style={{ color: "#3b428a" }}>{call.slotName}</span>
 								</div>
-								<div className='text-[#CCCCCC] text-sm mt-1 flex items-center gap-3'>
+								<div className='text-[#ffffffcc] text-sm mt-1 flex items-center gap-3'>
 									{call.betAmount !== null && (
 										<span>
 											for{" "}
-											<span style={{ color: "#00F0FF" }}>
+											<span style={{ color: "#7d9fb9" }}>
 												${call.betAmount.toLocaleString()}
 											</span>
 										</span>
 									)}
 									{call.x250Hit && (
 										<span
-											className='ml-auto text-xs font-bold rounded-full'
+											className='px-2 py-1 ml-auto text-xs font-bold rounded-full'
 											style={{
-												backgroundColor: "#8F00FF",
-												color: "#fff",
-												padding: "0.2em 0.6em",
-												boxShadow: "0 0 6px #8F00FF",
+												backgroundColor: "#3b428a",
+												color: "#ffffff",
+												boxShadow: "0 0 8px #7d9fb9",
 											}}
 										>
 											💥 250x HIT!
@@ -140,7 +140,7 @@ export default function SlotOverlay() {
 								{call.bonusCallName && (
 									<div
 										className='mt-1 text-sm italic'
-										style={{ color: "#00F0FF" }}
+										style={{ color: "#7d9fb9" }}
 									>
 										Bonus Call:{" "}
 										<span className='font-bold'>{call.bonusCallName}</span>

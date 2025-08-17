@@ -68,7 +68,7 @@ function LeaderboardPage() {
 			<main className='container relative z-10 flex-grow max-w-6xl px-6 py-12 mx-auto'>
 				{/* Header */}
 				<div className='flex flex-col items-center justify-between gap-4 mb-10 sm:flex-row'>
-					<div className='flex items-center gap-3 text-[#AF2D03]'>
+					<div className='flex items-center gap-3 text-[#7d9fb9]'>
 						<Crown className='w-7 h-7' />
 						<h1 className='text-3xl font-extrabold tracking-tight'>
 							Rainbet Monthly Leaderboard
@@ -79,16 +79,16 @@ function LeaderboardPage() {
 						<Tooltip>
 							<TooltipTrigger asChild>
 								<button
-									className='flex items-center gap-1 text-sm font-semibold text-[#EA6D0C] hover:text-[#AF2D03] transition-colors'
+									className='flex items-center gap-1 text-sm font-semibold text-[#7d9fb9] hover:text-[#3b428a] transition-colors'
 									aria-label='How the leaderboard works'
 								>
 									<Info className='w-5 h-5' />
 									How It Works
 								</button>
 							</TooltipTrigger>
-							<TooltipContent className='max-w-xs bg-[#191F3B] text-white border border-[#EA6D0C] shadow-lg rounded-md p-3 text-sm'>
+							<TooltipContent className='max-w-xs bg-[#0b0c1c] text-white border border-[#3b428a] shadow-lg rounded-md p-3 text-sm'>
 								The leaderboard ranks players based on their total wager amount
-								using the MisterTee affiliate code on Rainbet. Higher wagers
+								using the Pauliewoly affiliate code on Rainbet. Higher wagers
 								result in a better ranking.
 							</TooltipContent>
 						</Tooltip>
@@ -96,26 +96,26 @@ function LeaderboardPage() {
 				</div>
 
 				{/* Affiliate Info */}
-				<div className='p-6 mb-10 rounded-lg bg-gray-300/20 border border-[#AF2D03] text-white shadow-md'>
+				<div className='p-6 mb-10 rounded-lg bg-[#3b428a]/20 border border-[#3b428a] text-white shadow-md'>
 					<p className='mb-4 leading-relaxed text-gray-100'>
 						Use affiliate code{" "}
-						<span className='font-semibold text-[#AF2D03]'>MisterTee</span> on{" "}
+						<span className='font-semibold text-[#7d9fb9]'>Pauliewoly</span> on{" "}
 						<a
 							href='https://rainbet.com'
 							target='_blank'
 							rel='noreferrer'
-							className='text-[#AF2D03] hover:underline'
+							className='text-[#7d9fb9] hover:underline'
 						>
 							Rainbet
 						</a>{" "}
 						to appear on this leaderboard and compete for rewards!
 					</p>
 
-					<div className='inline-flex items-center gap-3 rounded-md bg-[#AF2D03]/30 px-4 py-2 w-max select-text'>
-						<span className='font-semibold text-[#AF2D03]'>
+					<div className='inline-flex items-center gap-3 rounded-md bg-[#3b428a]/40 px-4 py-2 w-max select-text'>
+						<span className='font-semibold text-[#7d9fb9]'>
 							Affiliate Code:
 						</span>
-						<span className='font-bold text-white'>MisterTee</span>
+						<span className='font-bold text-white'>Pauliewoly</span>
 					</div>
 				</div>
 
@@ -123,7 +123,7 @@ function LeaderboardPage() {
 				{error && (
 					<Alert
 						variant='destructive'
-						className='mb-8 bg-[#AF2D03]/40 border-[#AF2D03] text-white shadow-md'
+						className='mb-8 bg-[#3b428a]/40 border-[#7d9fb9] text-white shadow-md'
 					>
 						<AlertDescription>
 							Failed to load leaderboard: {error}
@@ -133,7 +133,7 @@ function LeaderboardPage() {
 
 				{/* Reward Cards */}
 				<section className='mb-12'>
-					<h2 className='mb-8 text-3xl font-bold text-center text-[#AF2D03] tracking-wide'>
+					<h2 className='mb-8 text-3xl font-bold text-center text-[#7d9fb9] tracking-wide'>
 						Top Players
 					</h2>
 					<div className='grid grid-cols-1 gap-8 md:grid-cols-3'>
@@ -142,7 +142,7 @@ function LeaderboardPage() {
 								<RewardCard
 									position='2nd Place'
 									reward='$250 Cash + Special Role'
-									backgroundColor='from-[#4E1800] to-[#AF2D03]'
+									backgroundColor='from-[#3b428a] to-[#7d9fb9]'
 									player={monthlyLeaderboard[1]}
 									icon={<Award className='text-yellow-400 w-9 h-9' />}
 									lightBg
@@ -150,7 +150,7 @@ function LeaderboardPage() {
 								<RewardCard
 									position='1st Place'
 									reward='$500 Cash + Special Role'
-									backgroundColor='from-[#AF2D03] to-[#7A1B00]'
+									backgroundColor='from-[#7d9fb9] to-[#3b428a]'
 									player={monthlyLeaderboard[0]}
 									icon={<Trophy className='w-10 h-10 text-yellow-300' />}
 									lightBg
@@ -158,7 +158,7 @@ function LeaderboardPage() {
 								<RewardCard
 									position='3rd Place'
 									reward='$100 Cash + Special Role'
-									backgroundColor='from-[#6E3D00] to-[#4B2700]'
+									backgroundColor='from-[#2a2e50] to-[#3b428a]'
 									player={monthlyLeaderboard[2]}
 									icon={<Medal className='w-8 h-8 text-yellow-500' />}
 									lightBg
@@ -169,21 +169,21 @@ function LeaderboardPage() {
 								<RewardCard
 									position='1st Place'
 									reward='$500 Cash + Special Role'
-									backgroundColor='from-[#AF2D03] to-[#7A1B00]'
+									backgroundColor='from-[#7d9fb9] to-[#3b428a]'
 									icon={<Trophy className='w-10 h-10 text-yellow-300' />}
 									lightBg
 								/>
 								<RewardCard
 									position='2nd Place'
 									reward='$250 Cash + Special Role'
-									backgroundColor='from-[#4E1800] to-[#AF2D03]'
+									backgroundColor='from-[#3b428a] to-[#7d9fb9]'
 									icon={<Award className='text-yellow-400 w-9 h-9' />}
 									lightBg
 								/>
 								<RewardCard
 									position='3rd Place'
 									reward='$100 Cash + Special Role'
-									backgroundColor='from-[#6E3D00] to-[#4B2700]'
+									backgroundColor='from-[#2a2e50] to-[#3b428a]'
 									icon={<Medal className='w-8 h-8 text-yellow-500' />}
 									lightBg
 								/>
@@ -195,7 +195,7 @@ function LeaderboardPage() {
 				{/* Leaderboard Table */}
 				<section>
 					<div className='flex flex-col items-center justify-center mb-6'>
-						<h2 className='text-2xl font-semibold text-center text-[#AF2D03] border-2 border-[#AF2D03] rounded-md py-2 px-8 inline-block'>
+						<h2 className='text-2xl font-semibold text-center text-[#7d9fb9] border-2 border-[#3b428a] rounded-md py-2 px-8 inline-block'>
 							Monthly Leaderboard
 						</h2>
 						<p className='mt-2 text-sm text-gray-300 select-none'>
@@ -206,7 +206,7 @@ function LeaderboardPage() {
 
 					{isLoading ? (
 						<div className='flex items-center justify-center h-52'>
-							<Loader2 className='w-10 h-10 text-[#AF2D03] animate-spin' />
+							<Loader2 className='w-10 h-10 text-[#7d9fb9] animate-spin' />
 						</div>
 					) : (
 						<LeaderboardTable period='monthly' data={monthlyLeaderboard} />
@@ -238,8 +238,8 @@ function RewardCard({
 }: RewardCardProps) {
 	return (
 		<div
-			className={`flex flex-col h-full overflow-hidden rounded-xl shadow-lg border border-[#AF2D03] ${
-				lightBg ? "bg-gray-300/20 text-[#ffffff]" : "text-white"
+			className={`flex flex-col h-full overflow-hidden rounded-xl shadow-lg border border-[#3b428a] ${
+				lightBg ? "bg-[#0b0c1c]/60 text-[#ffffff]" : "text-white"
 			}`}
 			style={{
 				background: lightBg
@@ -264,13 +264,7 @@ function RewardCard({
 							rel='noreferrer'
 							className='w-full mt-6'
 						>
-							<Button
-								className={`w-full ${
-									lightBg
-										? "bg-[#AF2D03] hover:bg-[#7A1B00] text-black font-semibold"
-										: "bg-[#AF2D03] hover:bg-[#7A1B00] text-black font-semibold"
-								}`}
-							>
+							<Button className='w-full bg-[#3b428a] hover:bg-[#7d9fb9] text-white font-semibold'>
 								Claim Prize
 							</Button>
 						</a>

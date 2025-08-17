@@ -45,7 +45,7 @@ function GiveawaysPage() {
 		if (!user) {
 			toast({
 				title: "Not Logged In",
-				description: "Please log in to enter the giveaway.",
+				description: "Please log in to enter.",
 				variant: "destructive",
 			});
 			return;
@@ -57,7 +57,7 @@ function GiveawaysPage() {
 		if (!newTitle || !newEndTime) {
 			toast({
 				title: "Missing fields",
-				description: "Please provide both title and end time.",
+				description: "Provide title & end time.",
 				variant: "destructive",
 			});
 			return;
@@ -72,44 +72,42 @@ function GiveawaysPage() {
 	};
 
 	return (
-		<div className='relative flex flex-col min-h-screen text-white'>
-			{/* Background Canvas */}
+		<div className='relative flex flex-col min-h-screen text-white '>
 			<GraphicalBackground />
-
 			<Navbar />
 
 			<main className='container relative z-10 flex-grow max-w-6xl px-4 py-8 mx-auto'>
 				<div className='flex items-center gap-2 mb-8'>
 					<Gift className='w-6 h-6 text-[#ffffff]' />
-					<h1 className='text-3xl font-bold'>Giveaways</h1>
+					<h1 className='text-3xl font-bold text-[#ffffff]'>Giveaways</h1>
 				</div>
 
-				<div className='p-6 mb-8 rounded-lg bg-[#000000] border border-[#AF2D03]'>
+				<div className='p-6 mb-8 rounded-lg bg-[#0b0c1c] border border-[#3b428a] shadow-lg'>
 					<p className='mb-6 text-[#ffffff]'>
 						Join MisterTee&apos;s exciting giveaways for a chance to win real
-						prizes! New opportunities every week.
+						prizes!
 					</p>
 
 					{user?.role === "admin" && (
 						<div className='mb-6'>
-							<h2 className='mb-2 font-semibold text-[#ffffff]'>
+							<h2 className='mb-2 font-semibold text-[#7d9fb9]'>
 								Create New Giveaway
 							</h2>
 							<Input
 								placeholder='Title'
 								value={newTitle}
 								onChange={(e) => setNewTitle(e.target.value)}
-								className='mb-2 bg-[#ffffff] border border-[#AF2D03] text-black placeholder:text-[#EA6D0C]'
+								className='mb-2 bg-[#3b428a] border border-[#7d9fb9] text-white placeholder:text-[#ffffff]'
 							/>
 							<Input
 								type='datetime-local'
 								value={newEndTime}
 								onChange={(e) => setNewEndTime(e.target.value)}
-								className='mb-2 bg-[#ffffff] border border-[#AF2D03] text-black placeholder:text-[#EA6D0C]'
+								className='mb-2 bg-[#3b428a] border border-[#7d9fb9] text-white placeholder:text-[#ffffff]'
 							/>
 							<Button
 								onClick={handleCreateGiveaway}
-								className='bg-[#ffffff] hover:bg-[#AF2D03] text-black'
+								className='bg-[#7d9fb9] hover:bg-[#3b428a] text-[#0b0c1c]'
 							>
 								Create Giveaway
 							</Button>
@@ -118,10 +116,10 @@ function GiveawaysPage() {
 
 					<div className='flex flex-col gap-4 md:flex-row'>
 						<div className='relative flex-1'>
-							<Search className='absolute w-4 h-4 transform -translate-y-1/2 left-3 top-1/2 text-[#000000]' />
+							<Search className='absolute w-4 h-4 transform -translate-y-1/2 left-3 top-1/2 text-[#ffffff]' />
 							<Input
 								placeholder='Search giveaways...'
-								className='pl-9 bg-[#ffffff] border border-[#AF2D03] text-white placeholder:text-[#ff0000]'
+								className='pl-9 bg-[#3b428a] border border-[#7d9fb9] text-white placeholder:text-[#ffffff]'
 								value={searchQuery}
 								onChange={(e) => setSearchQuery(e.target.value)}
 							/>
@@ -132,14 +130,14 @@ function GiveawaysPage() {
 							<Tabs
 								defaultValue='all'
 								onValueChange={(val) => setFilter(val as any)}
-								className=' border border-[#AF2D03] rounded-md'
+								className=' border border-[#7d9fb9] rounded-md'
 							>
-								<TabsList className='flex space-x-2 bg-black'>
+								<TabsList className='flex space-x-2 bg-[#0b0c1c]'>
 									{["all", "active", "upcoming", "completed"].map((val) => (
 										<TabsTrigger
 											key={val}
 											value={val}
-											className='text-[#ffffff] data-[state=active]:bg-[#ffffff] data-[state=active]:text-black'
+											className='text-[#ffffff] data-[state=active]:bg-[#7d9fb9] data-[state=active]:text-[#0b0c1c]'
 										>
 											{val.charAt(0).toUpperCase() + val.slice(1)}
 										</TabsTrigger>
@@ -155,7 +153,7 @@ function GiveawaysPage() {
 						{filteredGiveaways.map((giveaway) => (
 							<div
 								key={giveaway._id}
-								className='p-4 rounded-lg  border border-[#AF2D03] shadow-sm'
+								className='p-4 rounded-lg border border-[#7d9fb9] shadow-sm bg-[#0b0c1c]'
 							>
 								<GiveawayCard
 									id={giveaway._id}
@@ -169,7 +167,7 @@ function GiveawaysPage() {
 									onEnter={handleEnter}
 								/>
 								{giveaway.winner && (
-									<p className='mt-2 text-sm text-[#EA6D0C]'>
+									<p className='mt-2 text-sm text-[#7d9fb9]'>
 										🎉 Winner: <strong>{giveaway.winner.kickUsername}</strong>
 									</p>
 								)}
@@ -179,7 +177,7 @@ function GiveawaysPage() {
 										<Button
 											onClick={() => handleDrawWinner(giveaway._id)}
 											variant='destructive'
-											className='w-full mt-2 bg-[#EA6D0C] hover:bg-[#AF2D03] text-black'
+											className='w-full mt-2 bg-[#7d9fb9] hover:bg-[#3b428a] text-[#0b0c1c]'
 										>
 											Draw Winner
 										</Button>
@@ -189,11 +187,11 @@ function GiveawaysPage() {
 					</div>
 				) : (
 					<div className='py-12 text-center'>
-						<Gift className='w-16 h-16 mx-auto mb-4 text-[#AF2D03]' />
-						<h2 className='mb-2 text-2xl font-bold text-[#EA6D0C]'>
+						<Gift className='w-16 h-16 mx-auto mb-4 text-[#3b428a]' />
+						<h2 className='mb-2 text-2xl font-bold text-[#7d9fb9]'>
 							No Giveaways Found
 						</h2>
-						<p className='text-[#AF2D03]'>
+						<p className='text-[#3b428a]'>
 							{searchQuery || filter !== "all"
 								? "No giveaways match your filters."
 								: "Check back soon for exciting giveaways!"}
